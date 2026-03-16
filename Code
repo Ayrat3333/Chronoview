@@ -1,0 +1,101 @@
+# photon_entanglement_sim.py
+# Chronoview: Non-local visualization via entangled photons + metamorphic math
+# Ayrat Ledger integration stub + quantum meta-physics elements
+
+import numpy as np
+from qutip import *
+import torch
+import matplotlib.pyplot as plt
+
+# ================== System Parameters (quantum meta-physics scale) ==================
+N = 2               # modes (signal + idler, qubit-like)
+g = np.sqrt(2)      # coupling / squeeze parameter
+hbar_eff = 1 / (g**2 / 2)  # effective reduced Planck for metamorphic scaling
+
+# ================== Entangled Pair Generation (SPDC-like with metamorphic twist) ==================
+def generate_entangled_pair(theta=0.0, phi=0.0):
+    """
+    Generates a polarization-entangled pair (Bell-like) with metamorphic parameters.
+    theta, phi control "metamorphosis" — rotation in Hilbert space simulating
+    continuum branch transitions.
+    """
+    # Basis: |HH>, |HV>, |VH>, |VV>
+    psi = (basis(4, 0) + np.exp(1j * phi) * np.cos(theta) * basis(4, 1) +
+           np.sin(theta) * basis(4, 2) + np.exp(1j * phi) * basis(4, 3)) / np.sqrt(2)
+    
+    # Entanglement witness (for AL-ledger proof)
+    rho_A = ptrace(psi * psi.dag(), [0])  # reduced density matrix
+    neg = negativity(rho_A)
+    
+    print(f"Metamorphic negativity (continuum metric): {neg:.4f}")
+    return psi, neg
+
+# ================== Non-Local Measurement (quantum illumination core) ==================
+def nonlocal_measurement(psi, basis_angle=0.0):
+    """
+    Projection onto rotated basis — meta-physical "shift" in the continuum.
+    Simulates correlation extraction without direct path.
+    """
+    rot_op = tensor(qeye(2), rotate(sigmax(), basis_angle))
+    meas_op = rot_op.dag() * tensor(sigmax(), sigmay()) * rot_op
+    
+    expect_val = expect(meas_op, psi)
+    return expect_val
+
+# ================== Metamorphic Reconstruction (AI + torch) ==================
+def metamorphic_reconstruct(correlations, target_shape=(32, 32)):
+    """
+    Metamorphic math: transforms noisy correlations into coherent image.
+    Simple MLP acts as "metamorphosis" from non-local data to visual frame.
+    """
+    corr_tensor = torch.tensor(correlations, dtype=torch.float32).view(1, -1)
+    
+    model = torch.nn.Sequential(
+        torch.nn.Linear(len(correlations), 512),
+        torch.nn.ReLU(),
+        torch.nn.Linear(512, np.prod(target_shape)),
+        torch.nn.Sigmoid()
+    )
+    
+    with torch.no_grad():
+        recon = model(corr_tensor).view(*target_shape).numpy()
+    
+    return recon
+
+# ================== Main Simulation Loop (temporal stream prototype) ==================
+def chronoview_simulation(steps=50):
+    images = []
+    negativities = []
+    
+    for t in np.linspace(0, 2*np.pi, steps):  # sweep across "continuum time"
+        theta = np.sin(t) * np.pi/4   # metamorphic amplitude
+        phi   = t * 2                 # phase drift for non-locality
+        
+        psi, neg = generate_entangled_pair(theta, phi)
+        corr = nonlocal_measurement(psi, basis_angle=t)
+        
+        # Simulate noisy correlations (real detectors would provide this)
+        frame_data = np.random.normal(corr, 0.1, size=1024)
+        recon_img = metamorphic_reconstruct(frame_data)
+        
+        images.append(recon_img)
+        negativities.append(neg)
+        
+        # AL-ledger stub: entanglement-proof + hash candidate
+        print(f"t={t:.2f} | Negativity={neg:.4f} | Corr={corr:.4f} → AL-ledger block candidate")
+    
+    return images, negativities
+
+# ================== Visualization ==================
+if __name__ == "__main__":
+    images, negs = chronoview_simulation(steps=20)
+    
+    fig, axs = plt.subplots(1, 2, figsize=(12, 5))
+    axs[0].plot(negs)
+    axs[0].set_title("Metamorphic Negativity Evolution")
+    axs[0].set_xlabel("Continuum parameter sweep")
+    axs[0].set_ylabel("Entanglement negativity")
+    
+    axs[1].imshow(images[-1], cmap='gray')
+    axs[1].set_title("Reconstructed non-local frame")
+    plt.show()
